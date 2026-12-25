@@ -1,0 +1,130 @@
+@layer components {
+    .plate {
+        --plate-paper: #ffffff;
+        --plate-ink: #111111;
+        --plate-tint: #ea3a30;
+        --plate-spot: #ffa9cb;
+        --plate-blend: multiply;
+        background-color: var(--plate-paper);
+        color: var(--plate-ink);
+        container-type: inline-size;
+        isolation: isolate;
+    }
+
+    .plate[data-palette='sky'] {
+        --plate-tint: #ffa9cb;
+        --plate-spot: #8fd3f4;
+    }
+
+    .plate[data-palette='field'] {
+        --plate-paper: #ffa9cb;
+        --plate-tint: #ea3a30;
+        --plate-spot: #ffffff;
+        --plate-blend: normal;
+    }
+
+    .plate[data-palette='alarm'] {
+        --plate-paper: #ea3a30;
+        --plate-tint: #ffffff;
+        --plate-spot: #ffa9cb;
+        --plate-blend: normal;
+    }
+
+    .plate[data-palette='lemon'] {
+        --plate-paper: #ffec5c;
+        --plate-tint: #ea3a30;
+        --plate-spot: #ffffff;
+        --plate-blend: normal;
+    }
+
+    .plate[data-palette='lagoon'] {
+        --plate-paper: #8fd3f4;
+        --plate-tint: #ffec5c;
+        --plate-spot: #ffffff;
+        --plate-blend: normal;
+    }
+
+    .plate[data-palette='night'] {
+        --plate-paper: #111111;
+        --plate-ink: #ffffff;
+        --plate-tint: #ffa9cb;
+        --plate-spot: #5a5a5a;
+        --plate-blend: normal;
+    }
+
+    .print-ink {
+        fill: var(--plate-ink);
+    }
+
+    .print-paper {
+        fill: var(--plate-paper);
+    }
+
+    .print-tint {
+        fill: var(--plate-tint);
+        mix-blend-mode: var(--plate-blend);
+    }
+
+    .print-spot {
+        fill: var(--plate-spot);
+        mix-blend-mode: var(--plate-blend);
+    }
+
+    .trace-ink,
+    .trace-paper,
+    .trace-tint,
+    .trace-spot {
+        fill: none;
+        stroke: var(--plate-ink);
+    }
+
+    .trace-paper {
+        stroke: var(--plate-paper);
+    }
+
+    .trace-tint {
+        stroke: var(--plate-tint);
+        mix-blend-mode: var(--plate-blend);
+    }
+
+    .trace-spot {
+        stroke: var(--plate-spot);
+        mix-blend-mode: var(--plate-blend);
+    }
+
+    .cutout {
+        --cut-ink: #ffa9cb;
+        --cut-ground: var(--cut-ink);
+        --cut-face: #ffffff;
+        background-color: var(--cut-ground);
+    }
+
+    .cutout[data-ink='red'] {
+        --cut-ink: #ea3a30;
+    }
+
+    .cutout[data-ink='blue'] {
+        --cut-ink: #8fd3f4;
+    }
+
+    .cutout[data-ink='yellow'] {
+        --cut-ink: #ffec5c;
+    }
+
+    .cutout-reversed {
+        --cut-ground: #ffffff;
+        --cut-face: var(--cut-ink);
+    }
+
+    .cut-black {
+        fill: #111111;
+    }
+
+    .cut-face {
+        fill: var(--cut-face);
+    }
+
+    .cut-ground {
+        fill: var(--cut-ground);
+    }
+}

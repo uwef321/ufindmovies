@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import './motion.css';
+@import './features/discover.css';
+@import './features/title.css';
+@import './features/people.css';
+@import './features/poster.css';
+
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --radius-control: 0px;
+    --color-ground: #ffffff;
+    --color-surface: #ffffff;
+    --color-raised: #f3f3f3;
+    --color-line: #111111;
+    --color-ink: #111111;
+    --color-muted: #595959;
+    --color-accent: #111111;
+    --color-accent-strong: #3d3d3d;
+    --color-on-accent: #ffffff;
+    --color-field: #ffa9cb;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+}
+
+.toast {
+    animation: toast 4s ease forwards;
+}
+
+@keyframes toast {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    8%,
+    85% {
+        opacity: 1;
+        transform: none;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms;
+        scroll-behavior: auto;
+        transition-duration: 0.01ms;
+    }
+
+    .toast {
+        animation-duration: 4s;
+    }
+}

@@ -1,0 +1,8 @@
+.title-name {
+    font-size: min(22rem, calc(100cqi / var(--line-width)));
+    line-height: 0.9;
+}
+
+html:has(.title-dialog[open]) {
+    overflow: hidden;
+}
